@@ -882,6 +882,7 @@
       </div>
       <div class="w-full overflow-hidden rounded-2xl border border-oat-200 bg-oat-50" style="height: 680px;">
         <iframe
+          id="factor-islands-iframe"
           src="https://annie752703-svg.github.io/taiwan-stock-islands/"
           title="台股量化因子 3D 互動浮島地圖"
           class="w-full h-full border-0"
@@ -889,6 +890,18 @@
           allowfullscreen
         ></iframe>
       </div>
+      <script>
+        (function() {
+          const origSetItem = localStorage.setItem.bind(localStorage);
+          localStorage.setItem = function(k, v) {
+            origSetItem(k, v);
+            if (k === 'paperalpha_custom_papers_v1') {
+              const f = document.getElementById('factor-islands-iframe');
+              if (f && f.contentWindow) f.contentWindow.location.reload();
+            }
+          };
+        })();
+      </script>
     </section>
 
   </main>
