@@ -155,6 +155,11 @@
           <span>🏝️</span>
           <span>3D 因子浮島</span>
         </a>
+
+        <button onclick="if(confirm('確定要清除所有自行新增的論文並回復原廠設定嗎？')){localStorage.removeItem('paperalpha_custom_papers_v1');location.reload();}" class="px-3 py-2 text-xs font-semibold rounded-xl bg-oat-100 text-rose-600 border border-rose-200 hover:bg-rose-50 flex items-center gap-1.5 transition" title="清除自訂論文並回復原廠設定">
+          <span>🔄</span>
+          <span class="hidden md:inline">重置原廠</span>
+        </button>
       </div>
     </div>
   </header>
