@@ -275,17 +275,17 @@
           <i data-lucide="dna" class="w-4 h-4 text-caramel-600"></i>
           🧬 本站涵蓋之學術因子總覽（點擊可直接切換對應文獻）：
         </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <button type="button" onclick="selectPaperFromCompare('jt_1993')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>橫斷面動能因子</strong> (UMD)</button>
-          <button type="button" onclick="selectPaperFromCompare('mop_2012')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>時間序列動能因子</strong> (TSMOM)</button>
-          <button type="button" onclick="selectPaperFromCompare('carhart_1997')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>Carhart 四因子</strong> (MKT+SMB+HML+WML)</button>
-          <button type="button" onclick="selectPaperFromCompare('baker_2011')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>低波動異象因子</strong> (Low Vol)</button>
-          <button type="button" onclick="selectPaperFromCompare('fp_2014')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>低 Beta 因子</strong> (BAB)</button>
-          <button type="button" onclick="selectPaperFromCompare('afp_2019')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>品質因子 QMJ ＋ 五因子</strong> (RMW/CMA)</button>
-          <button type="button" onclick="selectPaperFromCompare('ff_1993')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>Fama-French 價值因子</strong> (HML)</button>
-          <button type="button" onclick="selectPaperFromCompare('mg_1999')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>產業動能輪動因子</strong></button>
-          <button type="button" onclick="selectPaperFromCompare('faber_2007')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>10MA 均線擇時因子</strong></button>
-          <button type="button" onclick="selectPaperFromCompare('antonacci_2012')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>雙動能因子</strong> (相對+絕對動能)</button>
+        <div class="flex flex-wrap gap-1.5 text-[11px]" id="factorOverviewPills">
+          <button type="button" data-factor-paper="jt_1993" onclick="selectPaperFromCompare('jt_1993')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>橫斷面動能因子</strong> (UMD)</button>
+          <button type="button" data-factor-paper="mop_2012" onclick="selectPaperFromCompare('mop_2012')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>時間序列動能因子</strong> (TSMOM)</button>
+          <button type="button" data-factor-paper="carhart_1997" onclick="selectPaperFromCompare('carhart_1997')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>Carhart 四因子</strong> (MKT+SMB+HML+WML)</button>
+          <button type="button" data-factor-paper="baker_2011" onclick="selectPaperFromCompare('baker_2011')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>低波動異象因子</strong> (Low Vol)</button>
+          <button type="button" data-factor-paper="fp_2014" onclick="selectPaperFromCompare('fp_2014')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>低 Beta 因子</strong> (BAB)</button>
+          <button type="button" data-factor-paper="afp_2019" onclick="selectPaperFromCompare('afp_2019')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>品質因子 QMJ ＋ 五因子</strong> (RMW/CMA)</button>
+          <button type="button" data-factor-paper="ff_1993" onclick="selectPaperFromCompare('ff_1993')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>Fama-French 價值因子</strong> (HML)</button>
+          <button type="button" data-factor-paper="mg_1999" onclick="selectPaperFromCompare('mg_1999')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>產業動能輪動因子</strong></button>
+          <button type="button" data-factor-paper="faber_2007" onclick="selectPaperFromCompare('faber_2007')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>10MA 均線擇時因子</strong></button>
+          <button type="button" data-factor-paper="antonacci_2012" onclick="selectPaperFromCompare('antonacci_2012')" class="factor-overview-pill px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>雙動能因子</strong> (相對+絕對動能)</button>
         </div>
       </div>
 
@@ -3184,6 +3184,18 @@ function renderComparisonTable(settings) {
   }).join("");
 }
 
+function updateFactorOverviewHighlight(paperId) {
+  document.querySelectorAll('.factor-overview-pill').forEach(btn => {
+    const active = btn.dataset.factorPaper === paperId;
+    btn.classList.toggle('bg-mocha-900', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-mocha-900', active);
+    btn.classList.toggle('bg-white', !active);
+    btn.classList.toggle('text-mocha-800', !active);
+    btn.classList.toggle('border-oat-300', !active);
+  });
+}
+
 function selectPaperFromCompare(paperId) {
   for (const cat in LITERATURE_LIBRARY) {
     if (LITERATURE_LIBRARY[cat].some(p => p.id === paperId)) {
@@ -3193,6 +3205,7 @@ function selectPaperFromCompare(paperId) {
       break;
     }
   }
+  updateFactorOverviewHighlight(paperId);
   loadPaper(paperId);
   document.getElementById("papers-section").scrollIntoView({ behavior: "smooth" });
 }
