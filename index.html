@@ -493,8 +493,16 @@
           <span class="text-[10px] px-2 py-0.5 rounded bg-caramel-100 text-caramel-800 font-bold">依因子排名加權配置（第1名 30% → 第5名 10%）</span>
         </div>
         <div class="text-xs text-mocha-800 leading-relaxed">
+          <span class="font-bold text-caramel-700">🏛️ 學術因子依據：</span>
+          <span id="step2FactorBasisText">載入中...</span>
+        </div>
+        <div class="text-xs text-mocha-800 leading-relaxed">
           <span class="font-bold text-caramel-700">📌 文獻選股規則：</span>
           <span id="step2PaperRuleText">載入中...</span>
+        </div>
+        <div class="text-xs text-mocha-800 leading-relaxed bg-white/70 p-2.5 rounded-xl border border-oat-200">
+          <span class="font-bold text-caramel-700">⚖️ 為什麼權重是 30%、25%、20%、15%、10%？（線性排名加權法）：</span>
+          <span>採用學術常見的<strong>「線性排名遞減加權」（Linear Rank Weighting）</strong>，依各標的符合該文獻因子的強度由高到低排序，權重以等差級數遞減（每名相差 5%）。相較於無差別的「平均 20%」，此設計能將<strong>過半資金（55%）集中於因子最強的前兩名</strong>以放大超額報酬 (Alpha)，同時保留後三名（45%）以分散單一個股的非系統性風險。</span>
         </div>
         <div class="text-xs text-mocha-800 leading-relaxed">
           <span class="font-bold text-caramel-700">✅ 本期入選原因解析：</span>
@@ -2786,6 +2794,21 @@ function loadPaper(paperId) {
   // 觸發 AI 智能投顧本期觀點生成
   try { updateAICommentary(); } catch (e) { console.warn("AI commentary error:", e); }
   try {
+    const PAPER_FACTOR_BASIS = {
+      jt_1993: "橫斷面動能因子 (Momentum / UMD)：Jegadeesh & Titman (1993) 提出，利用投資人對新資訊「反應不足」的行為偏誤，買進過去 3~12 個月強勢股。",
+      mop_2012: "時間序列動能因子 (TSMOM)：Moskowitz, Ooi & Pedersen (2012) 提出，看個股自身過去 12 個月絕對趨勢，順勢持有正動能資產。",
+      carhart_1997: "Carhart 四因子模型 (市場 MKT + 規模 SMB + 價值 HML + 動能 WML)：在 Fama-French 三因子基礎上加入「贏家減輸家 (WML)」動能因子，捕捉持續性超額報酬。",
+      baker_2011: "低波動異象因子 (Low Volatility)：Baker, Bradley & Wurgler (2011) 指出，受限於槓桿限制與追逐高風險彩券股的行為偏誤，低波動股票長期具備更高的風險調整後報酬 (Sharpe)。",
+      fp_2014: "低 Beta 因子 (Betting Against Beta, BAB)：Frazzini & Pedersen (2014) 提出，投資人因融資限制而過度追捧高 Beta 股，導致低 Beta 股（如電信、民生防禦股）長期被低估。",
+      afp_2019: "品質因子 (Quality Minus Junk, QMJ) ＋ Fama-French 五因子延伸 (獲利性 RMW)：Asness, Frazzini & Pedersen (2019) 結合高獲利、低波動與穩健配息，挑出具備護城河的高品質企業。",
+      ff_1993: "Fama-French 三因子 / 五因子模型核心 (市場 MKT + 規模 SMB + 價值 HML；五因子再加獲利 RMW 與投資 CMA)：Fama & French (1993) 證實高帳面市值比／高殖利率的「價值股」長期存在風險溢酬。",
+      amp_2013: "價值與動能雙因子整合 (Value + Momentum Everywhere)：Asness, Moskowitz & Pedersen (2013) 發現價值因子與動能因子呈負相關，兩者各半結合能大幅降低單一因子失效的風險。",
+      mg_1999: "產業動能輪動因子 (Industry Momentum)：Moskowitz & Grinblatt (1999) 證實動能效應主要來自「產業層級」的資金輪動，買進最強勢產業能捕捉大部分超額報酬。",
+      faber_2007: "10 個月均線擇時因子 (Tactical Asset Allocation / 10MA Trend)：Faber (2007) 提出以 10 個月移動平均線作為多空濾網，牛市持有風險資產、熊市轉入防禦或避險資產。",
+      antonacci_2012: "雙動能模型 (Dual Momentum = 相對動能 + 絕對動能)：Antonacci (2012) 先用相對動能挑出最強資產組，再用絕對動能（比較無風險利率）截斷空頭尾部風險。"
+    };
+    const basisEl = document.getElementById("step2FactorBasisText");
+    if (basisEl) basisEl.innerText = PAPER_FACTOR_BASIS[currentSelectedPaper.id] || (currentSelectedPaper.note || "依該文獻多因子量化模型作為選股理論依據。");
     const ruleEl = document.getElementById("step2PaperRuleText");
     const whyEl = document.getElementById("step2WhySelectedText");
     if (ruleEl) ruleEl.innerText = currentSelectedPaper.rule || currentSelectedPaper.actionDesc || "依文獻量化規則篩選";
