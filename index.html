@@ -289,27 +289,6 @@
         </div>
       </div>
 
-      <!-- 🧬 本站涵蓋之學術因子總覽 (Factor Taxonomy) -->
-      <div class="mb-4 p-3.5 rounded-2xl bg-oat-50 border border-oat-300 text-xs space-y-2">
-        <div class="font-bold text-mocha-900 flex items-center gap-1.5">
-          <i data-lucide="dna" class="w-4 h-4 text-caramel-600"></i>
-          🧬 本站涵蓋之學術因子總覽（點擊可直接切換對應文獻）：
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <button type="button" onclick="selectPaperFromCompare('jt_1993')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>橫斷面動能因子</strong> (UMD)</button>
-          <button type="button" onclick="selectPaperFromCompare('mop_2012')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>時間序列動能因子</strong> (TSMOM)</button>
-          <button type="button" onclick="selectPaperFromCompare('carhart_1997')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>Carhart 四因子</strong> (MKT+SMB+HML+WML)</button>
-          <button type="button" onclick="selectPaperFromCompare('baker_2011')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>低波動異象因子</strong> (Low Vol)</button>
-          <button type="button" onclick="selectPaperFromCompare('fp_2014')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>低 Beta 因子</strong> (BAB)</button>
-          <button type="button" onclick="selectPaperFromCompare('afp_2019')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>品質因子 QMJ ＋ 五因子</strong> (RMW/CMA)</button>
-          <button type="button" onclick="selectPaperFromCompare('ff_1993')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>Fama-French 價值因子</strong> (HML)</button>
-          <button type="button" onclick="selectPaperFromCompare('mg_1999')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>產業動能輪動因子</strong></button>
-          <button type="button" onclick="selectPaperFromCompare('faber_2007')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>10MA 均線擇時因子</strong></button>
-          <button type="button" onclick="selectPaperFromCompare('antonacci_2012')" class="px-2.5 py-1 rounded-lg bg-white border border-oat-300 hover:border-caramel-500 text-mocha-800 transition"><strong>雙動能因子</strong> (相對+絕對動能)</button>
-        </div>
-      </div>
-
-      <!-- Literature Cards Container -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="paperCardsContainer">
         <!-- Injected by JavaScript -->
       </div>
@@ -1123,7 +1102,27 @@
   </div>
 
   <!-- Footer -->
-  <footer class="bg-oat-200 border-t border-oat-300 py-6 text-center text-xs text-mocha-700/70">
+  
+    <!-- Step 5: 3D 量化因子動態島 (Embedded Taiwan Stock Islands) -->
+    <section id="islands-section" class="earth-card p-6 sm:p-7 w-full">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-oat-200 pb-4 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-mocha-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-caramel-500 text-white text-xs flex items-center justify-center font-bold shrink-0">5</span>
+            第五步：3D 量化因子動態島（互動式浮島地圖）
+          </h3>
+          <p class="text-xs text-mocha-700/80 mt-1">點選右側「動能」、「低波品質」、「價值規模」、「擇時產業」標籤，浮島地圖將自動過濾顯示該領域，同領域採用統一專屬配色。</p>
+        </div>
+        <a href="https://annie752703-svg.github.io/taiwan-stock-islands/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-caramel-500 hover:bg-caramel-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+          <span>↗</span> 全螢幕開啟浮島地圖
+        </a>
+      </div>
+      <div class="w-full rounded-2xl overflow-hidden border border-oat-300 bg-oat-100" style="height: 620px;">
+        <iframe src="https://annie752703-svg.github.io/taiwan-stock-islands/" title="台股量化因子策略 3D 浮島地圖" class="w-full h-full border-0" loading="lazy"></iframe>
+      </div>
+    </section>
+
+<footer class="bg-oat-200 border-t border-oat-300 py-6 text-center text-xs text-mocha-700/70">
     <div class="max-w-7xl mx-auto px-4 mb-4 p-3 rounded-xl bg-white/70 border border-oat-300 text-[11px] text-mocha-800 leading-relaxed text-left">
       <strong>免責聲明：</strong>本網站為課堂學術專題展示，內容僅供教學與研究討論，不構成任何投資建議或證券推介。回測結果為歷史模擬，不代表未來報酬；投資有風險，請自行判斷並承擔損益。本網站不收取任何費用。
     </div>
