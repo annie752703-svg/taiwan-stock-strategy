@@ -3210,6 +3210,13 @@ function selectPaperFromCompare(paperId) {
   document.getElementById("papers-section").scrollIntoView({ behavior: "smooth" });
 }
 
+window.addEventListener("hashchange", () => {
+  const m = window.location.hash.match(/paper=([^&]+)/);
+  if (m && m[1]) {
+    selectPaperFromCompare(m[1]);
+  }
+});
+
 // Chart.js: Performance Line with Dynamic Animation and Benchmark Color
 
 // ===== 2. 每月定期定額 (DCA) & 3. 蒙地卡羅 (Monte Carlo) 模擬引擎 =====
